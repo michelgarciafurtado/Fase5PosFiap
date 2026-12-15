@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ConexaoSolidaria.Aplicacao/ConexaoSolidaria.Aplicacao.csproj" />
+    <Project Path="src/ConexaoSolidaria.Dominio/ConexaoSolidaria.Dominio.csproj" />
+    <Project Path="src/ConexaoSolidaria.Infra/ConexaoSolidaria.Infra.csproj" />
+    <Project Path="src/ConexaoSolidaria.WebApi/ConexaoSolidaria.WebApi.csproj" />
+  </Folder>
+</Solution>
