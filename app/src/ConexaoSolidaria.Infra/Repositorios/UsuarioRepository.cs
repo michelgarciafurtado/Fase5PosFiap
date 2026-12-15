@@ -36,6 +36,6 @@ public class UsuarioRepository (AppDbConexao context): IUsuarioRepository
     {
         var cpfVo = new Cpf(cpf);
         var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Cpf == cpfVo && u.Senha == senha);
-        return usuario;
+        return usuario ?? throw new KeyNotFoundException("Usuário não foi encontrado para as credenciais informadas.");
     }
 }

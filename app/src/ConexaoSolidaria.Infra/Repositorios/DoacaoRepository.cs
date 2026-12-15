@@ -26,7 +26,8 @@ public class DoacaoRepository(AppDbConexao conexao) : IDoacaoRepository
 
         return await _conexao.Doacoes
             .AsNoTracking()
-            .FirstOrDefaultAsync(d => d.Id == doacaoId);
+            .FirstOrDefaultAsync(d => d.Id == doacaoId)
+            ?? throw new KeyNotFoundException($"Doação com Id {doacaoId} não foi encontrada.");
     }
 
     public async Task<IEnumerable<Doacao>> ObterDoacoesPorCampanhaAsync(Guid campanhaId)

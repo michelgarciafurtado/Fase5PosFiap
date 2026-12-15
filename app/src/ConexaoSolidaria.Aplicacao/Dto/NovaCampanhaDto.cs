@@ -8,9 +8,9 @@ namespace ConexaoSolidaria.Aplicacao.Dto;
 public sealed record NovaCampanhaDto
 {
     [Required(ErrorMessage = "O título da campanha é obrigatório.")]
-    public string Titulo { get; set; }
+    public required string Titulo { get; set; }
     [Required(ErrorMessage = "A descrição da campanha é obrigatória.")]
-    public string Descricao { get; set; }
+    public required string Descricao { get; set; }
     [Required(ErrorMessage = "A data de início da campanha é obrigatória.")]
     public DateTime DataInicio { get; set; }
     [Required(ErrorMessage = "A data de fim da campanha é obrigatória.")]

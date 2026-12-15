@@ -13,7 +13,7 @@ public class CampanhaRepository(AppDbConexao conexao) : ICampanhaRepository
     {
         ArgumentNullException.ThrowIfNull(campanha);
 
-        await _conexao.Camapanhas.AddAsync(campanha);
+        await _conexao.Campanhas.AddAsync(campanha);
         await _conexao.SaveChangesAsync();
 
         return campanha;
@@ -23,14 +23,14 @@ public class CampanhaRepository(AppDbConexao conexao) : ICampanhaRepository
     {
         ArgumentNullException.ThrowIfNull(campanha);
 
-        var existeCampanha = await _conexao.Camapanhas
+        var existeCampanha = await _conexao.Campanhas
             .AsNoTracking()
             .AnyAsync(c => c.Id == campanha.Id);
 
         if (!existeCampanha)
             throw new KeyNotFoundException($"Campanha com Id {campanha.Id} não foi encontrada.");
 
-        _conexao.Camapanhas.Update(campanha);
+        _conexao.Campanhas.Update(campanha);
         await _conexao.SaveChangesAsync();
 
         return campanha;
@@ -41,15 +41,16 @@ public class CampanhaRepository(AppDbConexao conexao) : ICampanhaRepository
         if (campanhaId == Guid.Empty)
             throw new ArgumentException("O Id da campanha é obrigatório.", nameof(campanhaId));
 
-        return await _conexao.Camapanhas
+        return await _conexao.Campanhas
             .AsNoTracking()
             .Include(c => c.Doacoes)
-            .FirstOrDefaultAsync(c => c.Id == campanhaId);
+            .FirstOrDefaultAsync(c => c.Id == campanhaId)
+            ?? throw new KeyNotFoundException($"Campanha com Id {campanhaId} não foi encontrada.");
     }
 
     public async Task<IEnumerable<Campanha>> ObterCampanhasPorStatusAsync(StatusCampanhaEnum status)
     {
-        return await _conexao.Camapanhas
+        return await _conexao.Campanhas
             .AsNoTracking()
             .Include(c => c.Doacoes)
             .Where(c => c.StatusCampanha == status)
@@ -58,7 +59,7 @@ public class CampanhaRepository(AppDbConexao conexao) : ICampanhaRepository
 
     public async Task<IEnumerable<Campanha>> ObterTodasCampanhasAsync()
     {
-        return await _conexao.Camapanhas
+        return await _conexao.Campanhas
             .AsNoTracking()
             .Include(c => c.Doacoes)
             .ToListAsync();
