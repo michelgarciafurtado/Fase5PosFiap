@@ -16,6 +16,7 @@ public class UsuarioRepository (AppDbConexao context): IUsuarioRepository
     public async Task<bool> CriarUsuarioAsync(Usuario usuario)
     {
         var sucesso = await _context.Usuarios.AddAsync(usuario);
+        await _context.SaveChangesAsync();
         return sucesso != null;
     }
 

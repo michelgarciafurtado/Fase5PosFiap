@@ -8,7 +8,7 @@ public sealed class ConfiguracaoJwt
 {
     public const string Secao = "Jwt";
 
-    public string Chave { get; init; } = string.Empty;
+    public string Key { get; init; } = string.Empty;
     public string Issuer { get; init; } = string.Empty;
     public string Audience { get; init; } = string.Empty;
     public int ExpiracaoEmMinutos { get; init; } = 60;

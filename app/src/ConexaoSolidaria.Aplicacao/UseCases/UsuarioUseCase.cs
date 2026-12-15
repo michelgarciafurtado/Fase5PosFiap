@@ -29,7 +29,7 @@ public class UsuarioUseCase(IUsuarioRepository usuarioRepository, IServicoToken 
                 novoUsuario.Email,
             novoUsuario.Cpf,
                 novoUsuario.Senha,
-            novoUsuario.Role
+            (TipoUsuarioEnum) novoUsuario.Role
         );
         var sucesso = await _usuarioRepository.CriarUsuarioAsync(usuario);
         return sucesso;

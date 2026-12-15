@@ -16,7 +16,7 @@ public class UsuarioConfiguracoes : IEntityTypeConfiguration<Usuario>
 
         builder.HasKey(u => u.Id);
 
-        builder.HasIndex(u => u.Cpf.Numero).IsUnique();
+        builder.HasIndex(u => u.Cpf).IsUnique();
         builder.Property(u => u.Cpf)
              .HasConversion(
                 cpf => cpf.Numero,

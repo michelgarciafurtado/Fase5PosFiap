@@ -8,15 +8,15 @@ namespace ConexaoSolidaria.Dominio.Entidades;
 
 public class Usuario
 {
-    private string cpf;
-    private int role;
-
     public Guid Id { get; set; }
     public string Nome { get; set; }
     public string Email { get; set; }
     public Cpf Cpf { get; set; }
     public string Senha { get; set; }
     public TipoUsuarioEnum Role { get; set; }
+
+    private Usuario() { }
+
 
     public Usuario(string nome, string email, string cpf, string senha, TipoUsuarioEnum role)
     {
@@ -26,15 +26,6 @@ public class Usuario
         Cpf = new Cpf(cpf);
         Senha = senha;
         Role = role;
-    }
-
-    public Usuario(string nome, string email, string cpf, string senha, int role)
-    {
-        Nome = nome;
-        Email = email;
-        this.cpf = cpf;
-        Senha = senha;
-        this.role = role;
     }
 }
 

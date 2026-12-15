@@ -1,6 +1,7 @@
 ﻿using ConexaoSolidaria.Aplicacao.Dto;
 using ConexaoSolidaria.Aplicacao.Interfaces;
 using ConexaoSolidaria.Dominio.Entidades;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -14,9 +15,9 @@ public sealed class ServicoToken : IServicoToken
 {
     private readonly ConfiguracaoJwt _configuracao;
 
-    public ServicoToken(ConfiguracaoJwt configuracao)
+    public ServicoToken(IOptions<ConfiguracaoJwt> configuracao)
     {
-        _configuracao = configuracao;
+        _configuracao = configuracao.Value;
     }
 
 
@@ -34,7 +35,7 @@ public sealed class ServicoToken : IServicoToken
             new Claim(ClaimTypes.Role, usuario.Role.ToString())
         };
 
-        var chave = new SymmetricSecurityKey(Convert.FromBase64String(_configuracao.Chave));
+        var chave = new SymmetricSecurityKey(Convert.FromBase64String(_configuracao.Key));
 
         var token = new JwtSecurityToken(
 

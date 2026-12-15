@@ -1,20 +1,33 @@
+using ConexaoSolidaria.Aplicacao.Interfaces;
+using ConexaoSolidaria.Aplicacao.UseCases;
+using ConexaoSolidaria.Dominio.Interfaces;
+using ConexaoSolidaria.Infra.Autenticacao;
 using ConexaoSolidaria.Infra.Conexao;
+using ConexaoSolidaria.Infra.Repositorios;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbConexao>(options =>
 {
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection"));
 });
+
+builder.Services.AddScoped<ICampanhaRepository, CampanhaRepository>();
+builder.Services.AddScoped<IDoacaoRepository, DoacaoRepository>();
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+
+builder.Services.AddScoped<IUsuarioUseCase, UsuarioUseCase>();
+
+builder.Services.AddScoped<IServicoToken, ServicoToken>();
+
+builder.Services.Configure<ConfiguracaoJwt>(builder.Configuration.GetSection("Jwt"));
 
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT key is not configured.");
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? throw new InvalidOperationException("JWT issuer is not configured.");
@@ -50,18 +63,63 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "ConexaoSolidaria API",
+        Version = "v1",
+        Description = "API de gerenciamento de campanhas e doações."
+    });
+
+    options.AddSecurityDefinition("Bearer",
+      new OpenApiSecurityScheme
+      {
+          Type = SecuritySchemeType.Http,
+          Scheme = "bearer",
+          BearerFormat = "JWT",
+          In = ParameterLocation.Header,
+          Description = "Informe o token JWT."
+      });
+
+    options.AddSecurityRequirement(document =>
+        new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference(
+                "Bearer", document)] = []
+        });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
+
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+             "/swagger/v1/swagger.json",
+             "ConexaoSolidaria API v1");
+
+        options.RoutePrefix = "swagger";
+
+
+    });
+
+    
 }
 
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapControllers();
 
 app.Run();
 
