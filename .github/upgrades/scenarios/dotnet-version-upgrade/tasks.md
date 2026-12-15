@@ -10,4 +10,4 @@ Downgrade coordenado dos quatro projetos da solução de `net11.0` para `net10.0
 
 - ✅ 01-prerequisites: Validar SDK e configurações da solução ([Content](tasks/01-prerequisites/task.md), [Progress](tasks/01-prerequisites/progress-details.md))
 - ✅ 02-upgrade-projects: Atualizar projetos, pacotes e imports relacionados ([Content](tasks/02-upgrade-projects/task.md), [Progress](tasks/02-upgrade-projects/progress-details.md))
-- 🔲 03-solution-validation: Compilar e testar a solução completa
+- 🔄 03-solution-validation: Compilar e testar a solução completa ([Content](tasks/03-solution-validation/task.md))
