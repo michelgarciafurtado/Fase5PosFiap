@@ -12,7 +12,7 @@ public class ValidaCampanha
         {
             throw new ArgumentException("A data de início deve ser anterior à data de fim.");
         }
-        if(dataInicio < DateTime.Now)
+        if(dataInicio < DateTime.Today)
         {
             throw new ArgumentException("A data de início não pode ser no passado.");
         }

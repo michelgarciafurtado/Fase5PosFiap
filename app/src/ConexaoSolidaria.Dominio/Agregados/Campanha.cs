@@ -15,9 +15,6 @@ public class Campanha
     public DateTime DataFim { get; set; }
     public decimal MetaFinanceira { get; set; }
     public decimal ValorArrecadado { get; private set; }
-
-    
-
     public StatusCampanhaEnum StatusCampanha { get; set; }
     private List<Doacao> _doacoes = new List<Doacao>();
     public IReadOnlyCollection<Doacao> Doacoes => _doacoes.AsReadOnly();
@@ -48,6 +45,18 @@ public class Campanha
 
         _doacoes.Add(doacao);
         ValorArrecadado = CalcularValorArrecadado();
+    }
+
+    public void Atualizar(string titulo, string descricao, DateTime dataInicio, DateTime dataFim, decimal metaFinanceira, StatusCampanhaEnum statusCampanha)
+    {
+        ValidaCampanha.ValidarDatas(dataInicio, dataFim);
+        ValidaCampanha.ValidarMetaFinanceira(metaFinanceira);
+        Titulo = titulo;
+        Descricao = descricao;
+        DataInicio = dataInicio;
+        DataFim = dataFim;
+        MetaFinanceira = metaFinanceira;
+        StatusCampanha = statusCampanha;
     }
 
     private decimal CalcularValorArrecadado()

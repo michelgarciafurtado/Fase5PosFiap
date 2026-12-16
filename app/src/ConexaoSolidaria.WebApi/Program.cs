@@ -4,6 +4,7 @@ using ConexaoSolidaria.Dominio.Interfaces;
 using ConexaoSolidaria.Infra.Autenticacao;
 using ConexaoSolidaria.Infra.Conexao;
 using ConexaoSolidaria.Infra.Repositorios;
+using ConexaoSolidaria.WebApi.Converters;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -24,8 +25,10 @@ builder.Services.AddScoped<IDoacaoRepository, DoacaoRepository>();
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 
 builder.Services.AddScoped<IUsuarioUseCase, UsuarioUseCase>();
+builder.Services.AddScoped<ICampanhaUseCase, CampanhaUseCase>();
 
 builder.Services.AddScoped<IServicoToken, ServicoToken>();
+builder.Services.AddScoped<IServicoHashSenha, ServicoHashSenha>();
 
 builder.Services.Configure<ConfiguracaoJwt>(builder.Configuration.GetSection("Jwt"));
 
@@ -63,7 +66,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new DateTimeJsonConverter());
+    });
 builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerGen(options =>

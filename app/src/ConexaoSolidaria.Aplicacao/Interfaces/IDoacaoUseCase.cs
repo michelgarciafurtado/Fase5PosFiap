@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ConexaoSolidaria.Aplicacao.Interfaces
+namespace ConexaoSolidaria.Aplicacao.Interfaces;
+
+public interface IDoacaoUseCase
 {
-    internal interface IDoacaoUseCase
-    {
-    }
+    Task<IEnumerable<DoacaoDto>> ObterDoacoesPorCampanhaAsync(Guid id);
 }

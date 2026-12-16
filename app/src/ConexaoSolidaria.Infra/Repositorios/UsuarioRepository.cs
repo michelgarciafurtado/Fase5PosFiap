@@ -33,10 +33,10 @@ public class UsuarioRepository (AppDbConexao context): IUsuarioRepository
         return usuario;
     }
 
-    public async Task<Usuario> ObterUsuarioAsync(string cpf, string senha)
+    public async Task<Usuario> ObterUsuarioAsync(string cpf)
     {
         var cpfVo = new Cpf(cpf);
-        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Cpf == cpfVo && u.Senha == senha);
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Cpf == cpfVo);
         return usuario ?? throw new KeyNotFoundException("Usuário não foi encontrado para as credenciais informadas.");
     }
 }

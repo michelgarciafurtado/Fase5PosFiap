@@ -8,10 +8,11 @@ using System.Text;
 
 namespace ConexaoSolidaria.Aplicacao.UseCases;
 
-public class UsuarioUseCase(IUsuarioRepository usuarioRepository, IServicoToken servicoToken) : IUsuarioUseCase
+public class UsuarioUseCase(IUsuarioRepository usuarioRepository, IServicoToken servicoToken, IServicoHashSenha servicoHashSenha) : IUsuarioUseCase
 {
     private readonly IUsuarioRepository _usuarioRepository = usuarioRepository;
     private readonly IServicoToken _servicoToken = servicoToken;
+    private readonly IServicoHashSenha _servicoHashSenha = servicoHashSenha;
 
     public async Task<bool> CriarUsuarioAsync(NovoUsuarioDto novoUsuario)
     {
@@ -23,12 +24,13 @@ public class UsuarioUseCase(IUsuarioRepository usuarioRepository, IServicoToken 
         {
             throw new Exception("Email já cadastrado.");
         }
+        var senhaHash = _servicoHashSenha.GerarHash(novoUsuario.Senha); 
         Usuario usuario = new Usuario
         (
             novoUsuario.Nome,
                 novoUsuario.Email,
             novoUsuario.Cpf,
-                novoUsuario.Senha,
+                senhaHash,
             (TipoUsuarioEnum) novoUsuario.Role
         );
         var sucesso = await _usuarioRepository.CriarUsuarioAsync(usuario);
@@ -37,13 +39,17 @@ public class UsuarioUseCase(IUsuarioRepository usuarioRepository, IServicoToken 
 
     public async Task<UsuarioLogadoDto> LogarAsync(string cpf, string senha)
     {
-        var usuario = await _usuarioRepository.ObterUsuarioAsync(cpf, senha);
+        
+        var usuario = await _usuarioRepository.ObterUsuarioAsync(cpf);
         if(usuario is null)
-        {
-            throw new Exception("Dados de login inválidos.");
-        }
+            throw new UnauthorizedAccessException("Dados de login inválidos.");
+        
+        var senhaValida = _servicoHashSenha.VerificarSenha(senha, usuario.Senha);
+        if (!senhaValida)
+            throw new UnauthorizedAccessException("Dados de login inválidos.");
 
         var token = _servicoToken.GerarToken(usuario);
+
         UsuarioLogadoDto usuarioLogado = new UsuarioLogadoDto
         (
             usuario.Id,
