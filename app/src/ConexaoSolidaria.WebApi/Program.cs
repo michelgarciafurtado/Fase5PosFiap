@@ -26,6 +26,7 @@ builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 
 builder.Services.AddScoped<IUsuarioUseCase, UsuarioUseCase>();
 builder.Services.AddScoped<ICampanhaUseCase, CampanhaUseCase>();
+builder.Services.AddScoped<IDoacaoUseCase, DoacaoUseCase>();
 
 builder.Services.AddScoped<IServicoToken, ServicoToken>();
 builder.Services.AddScoped<IServicoHashSenha, ServicoHashSenha>();

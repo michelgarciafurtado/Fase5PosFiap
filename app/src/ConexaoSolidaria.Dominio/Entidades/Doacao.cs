@@ -11,12 +11,16 @@ public class Doacao
     public Guid DoadorId { get; set; }
     public decimal Valor { get; set; }
     public DateTime DataDoacao { get; set; }
-    public Doacao(Guid campanhaId, Guid doadorId, decimal valor)
+
+    public Doacao() { }
+
+
+    public Doacao(Guid campanhaId, Guid doadorId, decimal valor, DateTime? dataDoacao = null)
     {
         Id = Guid.NewGuid();
         CampanhaId = campanhaId;
         DoadorId = doadorId;
         Valor = valor;
-        DataDoacao = DateTime.Now;
+        DataDoacao = dataDoacao ?? DateTime.Today;
     }
 }

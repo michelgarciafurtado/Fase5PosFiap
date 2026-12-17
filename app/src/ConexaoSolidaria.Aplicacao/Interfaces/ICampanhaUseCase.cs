@@ -9,7 +9,7 @@ public interface ICampanhaUseCase
 {
     Task<bool> AtualizarCampanhaAsync(Guid id, AtualizarCampanhaDto campanha);
     Task<bool> CriarCampanhaAsync(NovaCampanhaDto campanha);
-    Task<CampanhaDto> ObterCampanhaPorIdAsync(Guid id);
+    Task<CampanhaDoacoesDto> ObterCampanhaPorIdAsync(Guid id);
     Task<IEnumerable<CampanhaDto>> ObterCampanhasAtivasAsync();
     Task<IEnumerable<CampanhaDto>> ObterTodasCampanhasAsync();
 }

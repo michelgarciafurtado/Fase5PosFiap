@@ -45,10 +45,10 @@ public class CampanhaUseCase(ICampanhaRepository campanhaRepository) : ICampanha
         return sucesso != null;
     }
 
-    public async Task<CampanhaDto> ObterCampanhaPorIdAsync(Guid id)
+    public async Task<CampanhaDoacoesDto> ObterCampanhaPorIdAsync(Guid id)
     {
         var campanha = await _campanhaRepository.ObterCampanhaPorIdAsync(id);
-        return new CampanhaDto
+        return new CampanhaDoacoesDto
         {
             Id = campanha.Id,
             Titulo = campanha.Titulo,
@@ -57,7 +57,14 @@ public class CampanhaUseCase(ICampanhaRepository campanhaRepository) : ICampanha
             DataFim = campanha.DataFim,
             MetaFinanceira = campanha.MetaFinanceira,
             ValorArrecadado = campanha.ValorArrecadado,
-            StatusCampanha = campanha.StatusCampanha.ToString()
+            StatusCampanha = campanha.StatusCampanha.ToString(),
+            Doacoes = campanha.Doacoes.Select(d => new DoacaoDto
+            {
+                CampanhaId = d.CampanhaId,
+                DoadorId = d.DoadorId,
+                Valor = d.Valor,
+                DataDoacao = d.DataDoacao
+            }).ToList()
         };
     }
 

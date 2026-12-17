@@ -14,7 +14,7 @@ public class Campanha
     public DateTime DataInicio { get; set; }
     public DateTime DataFim { get; set; }
     public decimal MetaFinanceira { get; set; }
-    public decimal ValorArrecadado { get; private set; }
+    public decimal ValorArrecadado => CalcularValorArrecadado();
     public StatusCampanhaEnum StatusCampanha { get; set; }
     private List<Doacao> _doacoes = new List<Doacao>();
     public IReadOnlyCollection<Doacao> Doacoes => _doacoes.AsReadOnly();
@@ -44,7 +44,6 @@ public class Campanha
             throw new InvalidOperationException("Não é possível adicionar doações a campanhas concluídas ou canceladas.");
 
         _doacoes.Add(doacao);
-        ValorArrecadado = CalcularValorArrecadado();
     }
 
     public void Atualizar(string titulo, string descricao, DateTime dataInicio, DateTime dataFim, decimal metaFinanceira, StatusCampanhaEnum statusCampanha)

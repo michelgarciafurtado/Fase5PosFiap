@@ -53,6 +53,7 @@ public class CampanhaRepository(AppDbConexao conexao) : ICampanhaRepository
         return await _conexao.Campanhas
             .AsNoTracking()
             .Where(c => c.StatusCampanha == status)
+            .Include(c => c.Doacoes)
             .ToListAsync();
     }
 
@@ -60,6 +61,7 @@ public class CampanhaRepository(AppDbConexao conexao) : ICampanhaRepository
     {
         return await _conexao.Campanhas
             .AsNoTracking()
+            .Include(c => c.Doacoes)
             .ToListAsync();
     }
 }

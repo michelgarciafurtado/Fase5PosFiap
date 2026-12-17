@@ -10,4 +10,5 @@ public interface IDoacaoRepository
     Task<Doacao> AdicionarDoacaoAsync(Doacao doacao);
     Task<IEnumerable<Doacao>> ObterDoacoesPorCampanhaAsync(Guid campanhaId);
     Task<Doacao> ObterDoacaoPorId(Guid doacaoId);
+    Task<IEnumerable<Doacao>> ObterDoacoesPorUsuarioAsync(Guid id);
 }

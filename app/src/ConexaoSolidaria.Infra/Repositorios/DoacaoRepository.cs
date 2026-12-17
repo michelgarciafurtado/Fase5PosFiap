@@ -40,5 +40,15 @@ public class DoacaoRepository(AppDbConexao conexao) : IDoacaoRepository
             .Where(d => d.CampanhaId == campanhaId)
             .ToListAsync();
     }
-  
+
+    public async Task<IEnumerable<Doacao>> ObterDoacoesPorUsuarioAsync(Guid id)
+    {
+        if(id == Guid.Empty)
+            throw new ArgumentException("O Id do usuário é obrigatório.", nameof(id));
+
+        return await _conexao.Doacoes
+            .AsNoTracking()
+            .Where(d => d.DoadorId == id)
+            .ToListAsync();
+    }
 }
