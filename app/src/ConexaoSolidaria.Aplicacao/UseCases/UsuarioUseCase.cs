@@ -1,4 +1,5 @@
 ﻿using ConexaoSolidaria.Aplicacao.Dto;
+using ConexaoSolidaria.Aplicacao.Excecoes;
 using ConexaoSolidaria.Aplicacao.Interfaces;
 using ConexaoSolidaria.Dominio.Entidades;
 using ConexaoSolidaria.Dominio.Interfaces;
@@ -18,11 +19,11 @@ public class UsuarioUseCase(IUsuarioRepository usuarioRepository, IServicoToken 
     {
         if( await _usuarioRepository.ExisteCpfAsync(novoUsuario.Cpf))
         {
-            throw new Exception("CPF já cadastrado.");
+            throw new ConflitoException("CPF já cadastrado.");
         }
         if (await _usuarioRepository.ExisteEmailAsync(novoUsuario.Email))
         {
-            throw new Exception("Email já cadastrado.");
+            throw new ConflitoException("Email já cadastrado.");
         }
         var senhaHash = _servicoHashSenha.GerarHash(novoUsuario.Senha); 
         Usuario usuario = new Usuario
@@ -42,11 +43,11 @@ public class UsuarioUseCase(IUsuarioRepository usuarioRepository, IServicoToken 
         
         var usuario = await _usuarioRepository.ObterUsuarioAsync(cpf);
         if(usuario is null)
-            throw new UnauthorizedAccessException("Dados de login inválidos.");
+            throw new ValidacaoException("Dados de login inválidos.");
         
         var senhaValida = _servicoHashSenha.VerificarSenha(senha, usuario.Senha);
         if (!senhaValida)
-            throw new UnauthorizedAccessException("Dados de login inválidos.");
+            throw new ValidacaoException("Dados de login inválidos.");
 
         var token = _servicoToken.GerarToken(usuario);
 

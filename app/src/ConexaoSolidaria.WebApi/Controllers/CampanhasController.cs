@@ -1,17 +1,20 @@
 ﻿using ConexaoSolidaria.Aplicacao.Dto;
 using ConexaoSolidaria.Aplicacao.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ConexaoSolidaria.WebApi.Controllers;
 
 [Route("api/gestao/[controller]")]
+[Authorize(Roles = "GestorONG")]
 [ApiController]
 public class CampanhasController(ICampanhaUseCase campanhaUseCase) : ControllerBase
 {
     private readonly ICampanhaUseCase _campanhaUseCase = campanhaUseCase;
 
-    [HttpGet]
+    [HttpGet("campanhas-ativas")]
+    [AllowAnonymous]
     public async Task<IActionResult> ObterCampanhasAtivas()
     {
         var campanhasAtivas = await _campanhaUseCase.ObterCampanhasAtivasAsync();

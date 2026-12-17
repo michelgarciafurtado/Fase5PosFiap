@@ -1,4 +1,5 @@
 ﻿using ConexaoSolidaria.Aplicacao.Dto;
+using ConexaoSolidaria.Aplicacao.Excecoes;
 using ConexaoSolidaria.Aplicacao.Interfaces;
 using ConexaoSolidaria.Dominio.Interfaces;
 using System;
@@ -26,6 +27,8 @@ public class DoacaoUseCase(IDoacaoRepository doacaoRepository) : IDoacaoUseCase
     public async Task<IEnumerable<DoacaoDto>> ObterDoacoesPorCampanhaAsync(Guid id)
     {
         var doacoes = await _doacaoRepository.ObterDoacoesPorCampanhaAsync(id);
+        if (doacoes == null || !doacoes.Any())
+            throw new NaoEncontradoException("Nenhuma doação encontrada para a campanha especificada.");
         return doacoes.Select(d => new DoacaoDto
         {
             CampanhaId = d.CampanhaId,
@@ -38,6 +41,8 @@ public class DoacaoUseCase(IDoacaoRepository doacaoRepository) : IDoacaoUseCase
     public async Task<IEnumerable<DoacaoDto>> ObterDoacoesPorUsuarioAsync(Guid id)
     {
         var doacoes = await _doacaoRepository.ObterDoacoesPorUsuarioAsync(id);
+        if (doacoes == null || !doacoes.Any())
+            throw new NaoEncontradoException("Nenhuma doação encontrada para o usuário especificado.");
         return doacoes.Select(d => new DoacaoDto
         {
             CampanhaId = d.CampanhaId,

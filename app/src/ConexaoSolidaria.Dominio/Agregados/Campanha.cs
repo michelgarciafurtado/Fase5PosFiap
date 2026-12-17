@@ -19,11 +19,27 @@ public class Campanha
     private List<Doacao> _doacoes = new List<Doacao>();
     public IReadOnlyCollection<Doacao> Doacoes => _doacoes.AsReadOnly();
 
-    public Campanha(string titulo, string descricao, DateTime dataInicio, DateTime dataFim, decimal metaFinanceira)
+    public static Campanha CriarCampanha(string titulo, string descricao, DateTime dataInicio, DateTime dataFim, decimal metaFinanceira)
     {
         ValidaCampanha.ValidarDatas(dataInicio, dataFim);
         ValidaCampanha.ValidarMetaFinanceira(metaFinanceira);
 
+        Campanha campanha = new Campanha
+        {
+            Id = Guid.NewGuid(),
+            Titulo = titulo,
+            Descricao = descricao,
+            DataInicio = dataInicio,
+            DataFim = dataFim,
+            MetaFinanceira = metaFinanceira,
+            StatusCampanha = StatusCampanhaEnum.Ativa
+        };
+
+        return campanha;
+    }
+
+    public Campanha(string titulo, string descricao, DateTime dataInicio, DateTime dataFim, decimal metaFinanceira)
+    {
         Id = Guid.NewGuid();
         Titulo = titulo;
         Descricao = descricao;
@@ -31,6 +47,11 @@ public class Campanha
         DataFim = dataFim;
         MetaFinanceira = metaFinanceira;
         StatusCampanha = StatusCampanhaEnum.Ativa;
+       
+    }
+
+    public Campanha()
+    {
     }
 
     public void AdicionarDoacao(Doacao doacao)

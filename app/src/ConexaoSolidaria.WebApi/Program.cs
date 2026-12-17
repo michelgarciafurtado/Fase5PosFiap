@@ -5,6 +5,7 @@ using ConexaoSolidaria.Infra.Autenticacao;
 using ConexaoSolidaria.Infra.Conexao;
 using ConexaoSolidaria.Infra.Repositorios;
 using ConexaoSolidaria.WebApi.Converters;
+using ConexaoSolidaria.WebApi.Handlers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -101,6 +102,10 @@ builder.Services.AddSwaggerGen(options =>
         });
 });
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -122,8 +127,9 @@ if (app.Environment.IsDevelopment())
     
 }
 
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 app.UseHttpsRedirection();
-
 app.UseAuthentication();
 app.UseAuthorization();
 

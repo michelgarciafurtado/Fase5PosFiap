@@ -1,4 +1,5 @@
-﻿using ConexaoSolidaria.Dominio.Validacoes;
+﻿using ConexaoSolidaria.Dominio.Excecoes;
+using ConexaoSolidaria.Dominio.Validacoes;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -18,7 +19,7 @@ public sealed record Cpf
 
         if (!ValidadorDocumentos.ValidarCpf(cpfNormalizado))
         {
-            throw new ArgumentException("CPF inválido.", nameof(numero));
+            throw new RegraNegocioException($"CPF inválido: {numero}");
         }
         Numero = cpfNormalizado;
     }

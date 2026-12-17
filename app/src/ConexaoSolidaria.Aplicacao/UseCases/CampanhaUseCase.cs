@@ -1,4 +1,5 @@
 ﻿using ConexaoSolidaria.Aplicacao.Dto;
+using ConexaoSolidaria.Aplicacao.Excecoes;
 using ConexaoSolidaria.Aplicacao.Interfaces;
 using ConexaoSolidaria.Dominio.Agregados;
 using ConexaoSolidaria.Dominio.Interfaces;
@@ -16,7 +17,7 @@ public class CampanhaUseCase(ICampanhaRepository campanhaRepository) : ICampanha
     {
         var campanhaExistente = await _campanhaRepository.ObterCampanhaPorIdAsync(id);
         if (campanhaExistente == null)
-            throw new InvalidOperationException("Campanha não encontrada.");
+            throw new NaoEncontradoException("Campanha não encontrada.");
 
         campanhaExistente.Atualizar(
             campanha.Titulo,
@@ -33,7 +34,7 @@ public class CampanhaUseCase(ICampanhaRepository campanhaRepository) : ICampanha
 
     public async Task<bool> CriarCampanhaAsync(NovaCampanhaDto campanha)
     {
-        Campanha novaCampanha = new Campanha
+        Campanha novaCampanha = Campanha.CriarCampanha
         (
             campanha.Titulo,
             campanha.Descricao,
@@ -48,6 +49,9 @@ public class CampanhaUseCase(ICampanhaRepository campanhaRepository) : ICampanha
     public async Task<CampanhaDoacoesDto> ObterCampanhaPorIdAsync(Guid id)
     {
         var campanha = await _campanhaRepository.ObterCampanhaPorIdAsync(id);
+        if(campanha == null)
+            throw new NaoEncontradoException("Campanha não encontrada.");
+
         return new CampanhaDoacoesDto
         {
             Id = campanha.Id,
@@ -71,6 +75,8 @@ public class CampanhaUseCase(ICampanhaRepository campanhaRepository) : ICampanha
     public async Task<IEnumerable<CampanhaDto>> ObterCampanhasAtivasAsync()
     {
         var campanhasAtivas = await _campanhaRepository.ObterCampanhasPorStatusAsync(StatusCampanhaEnum.Ativa);
+        if (campanhasAtivas == null || !campanhasAtivas.Any())
+            throw new NaoEncontradoException("Nenhuma campanha ativa encontrada.");
         return campanhasAtivas.Select(c => new CampanhaDto
         {
             Id = c.Id,
@@ -86,6 +92,8 @@ public class CampanhaUseCase(ICampanhaRepository campanhaRepository) : ICampanha
     public async Task<IEnumerable<CampanhaDto>> ObterTodasCampanhasAsync()
     {
         var campanhas = await _campanhaRepository.ObterTodasCampanhasAsync();
+        if (campanhas == null || !campanhas.Any())
+            throw new NaoEncontradoException("Nenhuma campanha cadastrada");
         return campanhas.Select(c => new CampanhaDto
         {
             Id = c.Id,

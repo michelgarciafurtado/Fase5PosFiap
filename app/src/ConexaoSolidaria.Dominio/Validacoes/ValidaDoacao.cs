@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConexaoSolidaria.Dominio.Excecoes;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,7 +11,7 @@ public static class ValidaDoacao
     {
         if (valor <= 0)
         {
-            throw new ArgumentException("O valor da doação deve ser positivo.");
+            throw new RegraNegocioException("O valor da doação deve ser positivo.");
         }
     }
 }

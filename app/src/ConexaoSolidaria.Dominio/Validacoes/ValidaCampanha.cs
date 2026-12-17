@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConexaoSolidaria.Dominio.Excecoes;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,11 +11,7 @@ public class ValidaCampanha
     {
         if (dataInicio >= dataFim)
         {
-            throw new ArgumentException("A data de início deve ser anterior à data de fim.");
-        }
-        if(dataInicio < DateTime.Today)
-        {
-            throw new ArgumentException("A data de início não pode ser no passado.");
+            throw new RegraNegocioException("A data de início deve ser anterior à data de fim.");
         }
     }
 
@@ -22,7 +19,7 @@ public class ValidaCampanha
     {
         if (metaFinanceira <= 0)
         {
-            throw new ArgumentException("A meta financeira deve ser um valor positivo.");
+            throw new RegraNegocioException("A meta financeira deve ser um valor positivo.");
         }
     }
 }

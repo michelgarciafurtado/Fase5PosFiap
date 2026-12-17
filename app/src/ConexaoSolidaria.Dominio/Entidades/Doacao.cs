@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConexaoSolidaria.Dominio.Excecoes;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -17,6 +18,10 @@ public class Doacao
 
     public Doacao(Guid campanhaId, Guid doadorId, decimal valor, DateTime? dataDoacao = null)
     {
+        if(valor <= 0)
+        {
+            throw new RegraNegocioException("O valor da doação deve ser maior que zero.");
+        }
         Id = Guid.NewGuid();
         CampanhaId = campanhaId;
         DoadorId = doadorId;

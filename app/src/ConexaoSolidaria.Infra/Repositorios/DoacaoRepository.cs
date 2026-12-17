@@ -1,4 +1,5 @@
-﻿using ConexaoSolidaria.Dominio.Entidades;
+﻿using ConexaoSolidaria.Aplicacao.Excecoes;
+using ConexaoSolidaria.Dominio.Entidades;
 using ConexaoSolidaria.Dominio.Interfaces;
 using ConexaoSolidaria.Infra.Conexao;
 using Microsoft.EntityFrameworkCore;
@@ -22,18 +23,18 @@ public class DoacaoRepository(AppDbConexao conexao) : IDoacaoRepository
     public async Task<Doacao> ObterDoacaoPorId(Guid doacaoId)
     {
         if (doacaoId == Guid.Empty)
-            throw new ArgumentException("O Id da doação é obrigatório.", nameof(doacaoId));
+            throw new NaoEncontradoException($"O Id da doação é obrigatório doacao");
 
         return await _conexao.Doacoes
             .AsNoTracking()
             .FirstOrDefaultAsync(d => d.Id == doacaoId)
-            ?? throw new KeyNotFoundException($"Doação com Id {doacaoId} não foi encontrada.");
+            ?? throw new NaoEncontradoException($"Doação com Id {doacaoId} não foi encontrada.");
     }
 
     public async Task<IEnumerable<Doacao>> ObterDoacoesPorCampanhaAsync(Guid campanhaId)
     {
         if (campanhaId == Guid.Empty)
-            throw new ArgumentException("O Id da campanha é obrigatório.", nameof(campanhaId));
+            throw new ValidacaoException("O Id da campanha é obrigatório.");
 
         return await _conexao.Doacoes
             .AsNoTracking()
@@ -44,7 +45,7 @@ public class DoacaoRepository(AppDbConexao conexao) : IDoacaoRepository
     public async Task<IEnumerable<Doacao>> ObterDoacoesPorUsuarioAsync(Guid id)
     {
         if(id == Guid.Empty)
-            throw new ArgumentException("O Id do usuário é obrigatório.", nameof(id));
+            throw new ValidacaoException("O Id do usuário é obrigatório.");
 
         return await _conexao.Doacoes
             .AsNoTracking()
